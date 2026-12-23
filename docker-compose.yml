@@ -1,0 +1,30 @@
+services:
+  builder:
+    build: ./buildersrc
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      BUILDER_SHARED_SECRET: ${BUILDER_SHARED_SECRET:?Set BUILDER_SHARED_SECRET in .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - builder-data:/app/builder-data
+      - gradle-cache:/root/.gradle
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      - builder
+    environment:
+      PORT: 8090
+      MONGODB_URL: ${MONGODB_URL:?Set MONGODB_URL in .env}
+      REMOTE_BUILDER_BASE_URL: ${REMOTE_BUILDER_BASE_URL:-http://builder:8080}
+      REMOTE_BUILDER_TOKEN: ${BUILDER_SHARED_SECRET}
+    ports:
+      - "8090:8090"
+
+
+volumes:
+  builder-data:
+  gradle-cache:

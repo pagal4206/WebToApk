@@ -1,0 +1,4 @@
+# Web portal only. Run the builder on a VPS.
+build:
+  docker:
+    web: web/Dockerfile

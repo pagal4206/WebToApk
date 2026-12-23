@@ -40,7 +40,6 @@ class BuildJobManager(
             "settings.gradle.kts",
             "gradle.properties",
             "gradlew",
-            "gradlew.bat",
             ".gitignore"
         )
 
@@ -349,7 +348,6 @@ class BuildJobManager(
                 listOf(
                     "cmd",
                     "/c",
-                    "gradlew.bat",
                     "--console=plain",
                     "--no-daemon",
                     "packageRelease",
